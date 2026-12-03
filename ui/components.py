@@ -11,24 +11,13 @@ def _e(value) -> str:
     return html.escape(str(value))
 
 
-FEATURES = [
-    ("✅", "Evidence-based", "Every skill is backed by a quote and page from your resume."),
-    ("🎯", "Skill gap", "Matched, weak and missing skills with a clear, explained score."),
-    ("🧠", "Learning plan", "Mini-projects and free resources for each gap."),
-    ("📄", "PDF report", "Download your complete analysis in one click."),
-]
-
-
 def hero() -> str:
-    boxes = "".join(
-        f'<div class="feature"><div class="f-title">{icon} {_e(title)}</div><div class="f-text">{_e(text)}</div></div>'
-        for icon, title, text in FEATURES
-    )
     return (
         '<div class="hero"><h1>🔎 CareerLens</h1>'
         "<p>Stop guessing why you get rejected. See which skills you have, which you don't, "
-        "and what to learn next, with proof from your own resume.</p></div>"
-        f'<div class="features">{boxes}</div>'
+        "and what to learn next, with proof from your own resume.</p>"
+        '<div class="chips"><span>✅ Evidence from your resume</span><span>🎯 Skill gap in seconds</span>'
+        "<span>🧠 Learning plan</span><span>📄 PDF report</span></div></div>"
     )
 
 

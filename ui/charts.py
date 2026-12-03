@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import plotly.graph_objects as go
 
-TEXT, MUTED, GRID = "#E6EBF5", "#93A1B8", "#223049"
-OK, WARN, BAD, TEAL = "#34A373", "#D4A23A", "#D2556A", "#14A38B"
+TEXT, MUTED, GRID = "#E6E9EF", "#9AA7B5", "#2B3542"
+OK, WARN, BAD, TEAL = "#34A373", "#D4A23A", "#D2556A", "#2A9D8F"
 
 
 def _base(fig: go.Figure, height: int) -> go.Figure:
@@ -17,7 +17,7 @@ def status_donut(counts: dict) -> go.Figure:
     fig = go.Figure(go.Pie(
         labels=["Matched", "Weak", "Missing"],
         values=[counts.get("matched", 0), counts.get("weak", 0), counts.get("missing", 0)],
-        hole=0.62, sort=False, marker=dict(colors=[OK, WARN, BAD], line=dict(color="#0B1220", width=2)),
+        hole=0.62, sort=False, marker=dict(colors=[OK, WARN, BAD], line=dict(color="#0F1419", width=2)),
         textinfo="value", hovertemplate="%{label}: %{value}<extra></extra>"))
     fig = _base(fig, 270)
     fig.update_layout(legend=dict(orientation="h", y=-0.05, x=0.5, xanchor="center"))
