@@ -1,0 +1,22 @@
+[
+  {"query": "SQL", "present": true, "keyword": "sql"},
+  {"query": "Power BI dashboards", "present": true, "keyword": "power bi"},
+  {"query": "DAX", "present": true, "keyword": "dax"},
+  {"query": "Python", "present": true, "keyword": "python"},
+  {"query": "machine learning model", "present": true, "keyword": "logistic regression"},
+  {"query": "Excel pivot tables", "present": true, "keyword": "pivot"},
+  {"query": "Pandas data cleaning", "present": true, "keyword": "pandas"},
+  {"query": "Jira", "present": true, "keyword": "jira"},
+  {"query": "Git version control", "present": true, "keyword": "git"},
+  {"query": "web development", "present": true, "keyword": "javascript"},
+  {"query": "presenting to a team", "present": true, "keyword": "presented"},
+  {"query": "attrition analysis", "present": true, "keyword": "attrition"},
+  {"query": "Tableau", "present": false, "keyword": "tableau"},
+  {"query": "Apache Spark", "present": false, "keyword": "spark"},
+  {"query": "AWS", "present": false, "keyword": "aws"},
+  {"query": "A/B testing", "present": false, "keyword": "a/b"},
+  {"query": "Kubernetes", "present": false, "keyword": "kubernetes"},
+  {"query": "Java", "present": false, "keyword": "java "},
+  {"query": "deep learning with TensorFlow", "present": false, "keyword": "tensorflow"},
+  {"query": "stakeholder management", "present": false, "keyword": "stakeholder"}
+]

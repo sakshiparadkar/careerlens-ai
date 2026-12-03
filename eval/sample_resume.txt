@@ -1,0 +1,27 @@
+ANANYA SHARMA (SAMPLE - FICTIONAL PERSON FOR DEMO/TESTING)
+Data Analyst Fresher | Mumbai
+
+SUMMARY
+Computer Science graduate interested in data analysis and business intelligence.
+
+EDUCATION
+B.Sc. Computer Science, Sample University, 2024
+GPA 8.2/10
+
+PROJECTS
+HR Attrition Analysis
+- Wrote SQL queries (joins, window functions) on an employee database to find attrition drivers.
+- Built a Power BI dashboard with DAX measures showing attrition by department and tenure.
+- Trained a logistic regression model in Python using scikit-learn to predict attrition.
+
+Sales Report Automation
+- Automated weekly sales reports in Excel using pivot tables and VLOOKUP.
+- Cleaned and merged CSV files with Pandas.
+
+INTERNSHIP
+Web Developer Intern, Sample Foundation (3 months)
+- Built a responsive website using HTML, CSS and JavaScript.
+- Tracked tasks in Jira and presented weekly progress to the team.
+
+SKILLS
+Python, SQL, Power BI, Excel, Pandas, scikit-learn, Jira, Git, GitHub
