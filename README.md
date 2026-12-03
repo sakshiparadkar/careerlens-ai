@@ -241,3 +241,40 @@ M.Sc. Computer Science Student
 ---
 
 ⭐ If you find CareerLens useful, consider giving this repository a star!
+
+
+
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Resume Analysis
+![Resume Analysis](screenshots/resume-analysis.png)
+
+### Job Fit Overview
+![Job Fit Overview](screenshots/job-fit-overview.png)
+
+### Job Comparison
+![Job Comparison](screenshots/job-comparison.png)
+
+### Job Ranking
+![Job Ranking](screenshots/job-ranking.png)
+
+### ATS Keyword Check
+![ATS Keyword Check](screenshots/ATS-keyword-check.png)
+
+### Resume Rewriter
+![Resume Rewriter](screenshots/resume-rewriter.png)
+
+### Interview Preparation
+![Interview Preparation](screenshots/interview-preparation.png)
+
+### Learning Plan
+![Learning Plan](screenshots/learning-plan.png)
+
+### Analysis Report
+![Analysis Report](screenshots/analysis-report.png)
+
+### Final Table Analysis
+![Final Table Analysis](screenshots/final-table-analysis.png)
