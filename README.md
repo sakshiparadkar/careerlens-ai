@@ -1,85 +1,220 @@
-# 🔎 CareerLens: AI Resume-JD Skill Gap Analyzer
+# 🔎 CareerLens – AI-Powered Resume & Job Matching System
 
-> Upload your resume and job descriptions. CareerLens tells you where you fit, where you don't, and what to learn next, **with proof quoted from your own resume**.
+**Understand Your Fit. Identify Your Gaps. Build Your Career.**
 
-**Live demo:** _add your Streamlit Cloud / Hugging Face Spaces link here_
+CareerLens is an AI-powered resume analysis and job matching application that helps job seekers evaluate their compatibility with job descriptions, identify skill gaps, and make informed career decisions.
 
-![demo](docs/demo.gif) <!-- add a screen recording GIF -->
+Built using Python, Streamlit, and Retrieval-Augmented Generation (RAG), CareerLens combines semantic and keyword-based retrieval to find relevant resume evidence and provide meaningful job compatibility insights.
 
-## Why this project?
-Students apply to many jobs without knowing why they get rejected. Most resume tools show a vague "72% match". CareerLens shows **which requirement is matched, weak or missing, and the exact resume line that proves it**. If the resume has no evidence, it says *"Not found in resume"* instead of guessing.
+---
 
-## Features
-| Feature | How it works |
+## 📸 Application Screenshots
+
+### 1. Homepage
+![CareerLens Homepage](screenshots/01-homepage.png)
+
+### 2. Resume Analysis
+![Resume Analysis](screenshots/02-resume-analysis.png)
+
+### 3. Job Comparison
+![Job Comparison](screenshots/03-job-comparison.png)
+
+### 4. ATS Keyword Check
+![ATS Keyword Check](screenshots/04-ats-keyword-check.png)
+
+### 5. Resume Rewriter
+![Resume Rewriter](screenshots/05-resume-rewriter.png)
+
+### 6. Analysis Report
+![Analysis Report](screenshots/06-analysis-report.png)
+
+---
+
+## ✨ Key Features
+
+### 🎯 1. Job Fit Analysis
+- Analyze resumes against specific job descriptions.
+- Calculate overall job-fit scores.
+- Identify matched, weak, and missing skills.
+- Display supporting resume evidence.
+- Evaluate mandatory skill coverage.
+
+### ⚖️ 2. Compare Jobs
+- Compare multiple job descriptions.
+- Rank opportunities based on resume compatibility.
+- Identify missing mandatory skills.
+- Visualize job-fit comparisons.
+
+### 🤖 3. ATS Keyword Analysis
+- Identify keywords present in the resume.
+- Detect missing job-related keywords.
+- Provide suggestions for improving resume compatibility.
+
+### ✍️ 4. Resume Rewriter & Interview Preparation
+- Rewrite resume bullet points using existing resume information.
+- Generate job-specific interview questions.
+- Retrieve relevant resume sections as supporting context.
+
+### 📚 5. Personalized Learning Plan
+- Identify skills that need improvement.
+- Recommend topics to learn.
+- Suggest skill-based mini-projects and learning resources.
+
+### 📊 6. Job Market Insights
+- Analyze multiple job descriptions.
+- Identify frequently demanded skills.
+- Compare job market requirements with resume skills.
+- Highlight important skill gaps.
+
+### 📄 7. PDF Reports
+- Generate downloadable job analysis reports.
+- Include skill breakdowns, job-fit scores, and recommendations.
+
+---
+
+## 🧠 How CareerLens Works
+
+CareerLens follows a Retrieval-Augmented Generation (RAG) workflow with hybrid information retrieval.
+
+1. **Resume Upload:** Accepts PDF and TXT resumes.
+2. **Text Extraction:** Extracts and processes resume content.
+3. **Chunking:** Divides resume content into smaller overlapping sections.
+4. **Hybrid Retrieval:** Combines FAISS vector search and BM25 keyword retrieval.
+5. **Job Description Analysis:** Compares job requirements with relevant resume evidence.
+6. **Skill Evaluation:** Classifies skills into matched, weak, and missing categories.
+7. **Results Generation:** Produces job-fit scores, skill-gap insights, learning recommendations, and reports.
+
+### 🔍 Hybrid Retrieval Approach
+
+| Technology | Purpose |
 |---|---|
-| Evidence-based skill match | JD requirements -> hybrid retrieval over resume chunks -> LLM judges matched / weak / missing |
-| Groundedness check | The quoted evidence is verified to exist in the retrieved chunks, otherwise the result is downgraded |
-| "Not found" honesty | Low-relevance retrieval returns nothing, and no LLM call is made |
-| Learning plan | For each gap: what to learn + a mini-project idea |
-| Chat with resume | RAG Q&A with page citations |
-| Bullet rewriter | Rewrites using only facts already in the resume (`[add metric]` placeholders, never invented numbers) |
-| Interview questions | Generated from the JD + your own projects |
-| Multi-JD trends | % of JDs asking for each skill, compared with your resume |
-| Usage log | SQLite log, export to CSV, build a Power BI dashboard on top |
+| FAISS | Semantic similarity search using vector embeddings |
+| BM25 | Keyword-based information retrieval |
+| Hybrid Retrieval | Combines semantic and keyword search |
+| RAG | Retrieves relevant document context to support analysis and generated outputs |
 
-## Architecture
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit, HTML, CSS |
+| Data Processing | Pandas |
+| AI & Information Retrieval | RAG, FAISS, BM25, Text Embeddings |
+| Retrieval Approach | Hybrid Retrieval |
+| Data Visualization | Plotly |
+| PDF Reporting | ReportLab |
+| Version Control | Git, GitHub |
+
+---
+
+## 📁 Project Structure
+
+```text
+CareerLens/
+│
+├── app.py
+│
+├── src/
+│   ├── analyzer.py
+│   ├── ats.py
+│   ├── chunker.py
+│   ├── retriever.py
+│   ├── scoring.py
+│   ├── compare.py
+│   ├── skills.py
+│   ├── loader.py
+│   ├── report.py
+│   └── errors.py
+│
+├── ui/
+│   ├── charts.py
+│   ├── components.py
+│   └── styles.py
+│
+├── eval/
+│   └── sample_resume.txt
+│
+├── screenshots/
+│   ├── 01-homepage.png
+│   ├── 02-resume-analysis.png
+│   ├── 03-job-comparison.png
+│   ├── 04-ats-keyword-check.png
+│   ├── 05-resume-rewriter.png
+│   └── 06-analysis-report.png
+│
+├── requirements.txt
+└── README.md
 ```
-PDF/TXT -> PyMuPDF (page-aware) -> LangChain splitter -> chunks (+page no.)
-        -> Sentence-Transformers embeddings -> FAISS  \
-        -> BM25 keyword index                          >-> RRF fusion -> (optional cross-encoder rerank)
-JD -> LLM (Pydantic-validated JSON) -> requirements ---/        |
-                                                               v
-                          top-k chunks -> LLM judge -> verify quote -> Match(status, evidence, page)
-```
 
-## Tech stack
-Python · Streamlit · LangChain (text splitters) · PyMuPDF · Sentence-Transformers · FAISS · BM25 (rank-bm25) · Cross-encoder reranker · Pydantic · Groq / Gemini (OpenAI-compatible API) · SQLite · Pandas · Power BI · Pytest · Docker · GitHub Actions
+---
 
-## Run locally
+## ⚙️ Installation & Setup
+
+### Prerequisites
+- Python 3.10 or later
+- Git
+
+### 1. Clone the repository
+
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+git clone https://github.com/YOUR_USERNAME/careerlens-ai.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd careerlens-ai
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the environment
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Mac/Linux:**
+```bash
+source venv/bin/activate
+```
+
+### 5. Install dependencies
+
+```bash
 pip install -r requirements.txt
-cp .env.example .env        # add your free GROQ_API_KEY or GEMINI_API_KEY
-streamlit run app.py
 ```
-Docker: `docker build -t careerlens . && docker run -p 8501:8501 --env-file .env careerlens`
 
-## Evaluation
-Retrieval is evaluated on a labelled set (`eval/gold.json`): 12 skills that ARE in the sample resume and 8 that are NOT.
-- **hit@3**: for present skills, did the top-3 chunks contain the evidence?
-- **notfound_acc**: for absent skills, did we correctly return nothing?
+### 6. Run the application
 
 ```bash
-python -m src.evaluate
+python -m streamlit run app.py
 ```
 
-**Results** (paste the output of the command above here; do not type numbers by hand):
+The application will open in your default web browser.
 
-| chunk_size | mode | hit@3 | notfound_acc |
-|---:|---|---:|---:|
-| _run `python -m src.evaluate`_ | | | |
+---
 
-Then write 2 lines on what you learned (e.g. which chunk size and mode worked best, and why).
+## 🎯 Project Objective
 
-## Limitations & next steps
-- Text-based PDFs only (OCR for scanned resumes is a future step)
-- Skill vocabulary for multi-JD trends is a hand-written list (`src/skills.py`)
-- The gold set is small and uses one sample resume; extend it with more resumes
-- LLM judgments can still be wrong, so the evidence quote is shown for you to verify
+The goal of CareerLens is to simplify job preparation through evidence-based resume analysis, intelligent job matching, and personalized skill-gap recommendations.
 
-## Privacy
-Resumes are processed in-session. The demo uses a **fictional** sample resume. Don't upload other people's CVs to a public deployment.
+It aims to bridge the gap between candidate qualifications and employer expectations by making career preparation more structured and actionable.
 
-## Project structure
-```
-app.py            Streamlit UI
-src/loader.py     PDF/text -> pages
-src/chunker.py    pages -> chunks (with page numbers)
-src/retriever.py  FAISS + BM25 + RRF + reranker
-src/analyzer.py   match, plan, chat, rewrite, interview
-src/skills.py     multi-JD skill frequency
-src/llm.py        Groq/Gemini wrapper + Pydantic validation
-src/logger.py     SQLite usage log
-src/evaluate.py   retrieval evaluation / ablations
-tests/            pytest
-```
+---
+
+## 🔒 Privacy Note
+
+Resume files are processed within the application session. Avoid uploading sensitive personal documents when using publicly accessible demo deployments.
+
+---
+
+**Developed with Python, RAG, and a passion for building practical AI-powered solutions.** 🔎
