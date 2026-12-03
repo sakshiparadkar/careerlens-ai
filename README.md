@@ -8,26 +8,27 @@ Built using Python, Streamlit, and Retrieval-Augmented Generation (RAG), CareerL
 
 ---
 
+
 ## 📸 Application Screenshots
 
 ### 1. Homepage
-![CareerLens Homepage](./screenshots/01-homepage.png)
+![CareerLens Homepage](./screenshots/homepage.png)
 
 ### 2. Resume Analysis
-![Resume Analysis](./screenshots/02-resume-analysis.png)
+![Resume Analysis](./screenshots/resume-analysis.png)
 
 ### 3. Job Comparison
-![Job Comparison](./screenshots/03-job-comparison.png)
+![Job Comparison](./screenshots/job-comparison.png)
 
 ### 4. ATS Keyword Check
-![ATS Keyword Check](./screenshots/04-ats-keyword-check.png)
+![ATS Keyword Check](./screenshots/ATS-keyword-check.png)
 
 ### 5. Resume Rewriter
-![Resume Rewriter](./screenshots/05-resume-rewriter.png)
+![Resume Rewriter](./screenshots/resume-rewriter.png)
 
 ### 6. Analysis Report
-![Analysis Report](./screenshots/06-analysis-report.png)
----
+![Analysis Report](./screenshots/analysis-report.png)
+
 
 ## ✨ Key Features
 
