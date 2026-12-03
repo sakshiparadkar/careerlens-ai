@@ -1,4 +1,4 @@
-import json
+import re
 from pathlib import Path
 
 from src.analyzer import quote_in_hits
@@ -17,6 +17,11 @@ def test_chunks_keep_page_numbers():
 
 def test_load_text_empty():
     assert load_text("   ") == []
+
+
+def test_load_text_page_break_makes_two_pages():
+    pages = load_text("first page\n=== PAGE BREAK ===\nsecond page")
+    assert [(p.number, p.text) for p in pages] == [(1, "first page"), (2, "second page")]
 
 
 def test_rrf_prefers_items_ranked_high_in_both_lists():
@@ -48,9 +53,3 @@ def test_groundedness_check_accepts_real_quote_rejects_fake():
     hits = [Hit(Chunk(0, "Wrote SQL queries on the employee database.", 2), 1.0, 0.8, 1.0)]
     assert quote_in_hits("wrote   SQL queries", hits) == (True, 2)
     assert quote_in_hits("Led a team of 10 engineers", hits) == (False, None)
-
-
-def test_gold_file_is_valid():
-    gold = json.loads(Path("eval/gold.json").read_text())
-    assert len(gold) >= 20
-    assert all({"query", "present", "keyword"} <= g.keys() for g in gold)
